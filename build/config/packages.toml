@@ -98,6 +98,7 @@ utils = [
   'flow',
   'fuse',
   'fuse-libs',
+  'ffmpeg',
 ]
 
 # GUI session, changes most often (cached worst)
@@ -113,8 +114,8 @@ desktop = [
   # window managers
   'niri',
   # theme
+  'papirus-icon-theme',
   'bibata-cursor-theme',
-  'colloid-gtk-theme',
   'adw-gtk3-theme',
   'klassy',
   # file managers

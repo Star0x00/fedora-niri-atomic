@@ -91,18 +91,13 @@ utils = [
   'glibc-langpack-en',
   'mise',
   'pass',
-  'zmx',
-  'go-musicfox',
   'mpv',
   'mineral',
   'playerctl',
   'gtk-murrine-engine',
-  'zsh',
   'flow',
-  # Nix: /nix comes from the nix-filesystem RPM, the store itself is bind
-  'nix',
-  'nix-daemon',
-  'busybox',
+  'fuse',
+  'fuse-libs',
 ]
 
 # GUI session, changes most often (cached worst)
@@ -122,7 +117,6 @@ desktop = [
   'colloid-gtk-theme',
   'adw-gtk3-theme',
   'klassy',
-  'plasma-union',
   # file managers
   'nautilus',
   # desktop portals
@@ -130,7 +124,6 @@ desktop = [
   'xdg-desktop-portal-gnome',
   'xdg-desktop-portal-gtk',
   # terminal emulators
-  'monstar',
   'ghostty',
   # screenshot
   'grim',
@@ -150,6 +143,8 @@ desktop = [
   'gram',
   'qt6ct',
   'kvantum',
+  'awww',
+  'yesplaymusic',
 ]
 
 gaming = []

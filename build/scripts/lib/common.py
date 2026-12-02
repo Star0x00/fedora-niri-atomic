@@ -82,7 +82,7 @@ def dnf_install_lean(dry_run: bool, packages: Sequence[str]) -> None:
     run_cmd(
         dry_run,
         "dnf",
-        ["install", "-y", "--setopt=install_weak_deps=False", "--nodocs", *packages],
+        ["install", "-y", "--setopt=install_weak_deps=False", "--nodocs", "--allowerasing", *packages],
     )
 
 

@@ -120,6 +120,7 @@ desktop = [
   'klassy',
   # file managers
   'nautilus',
+  'luciole',
   # desktop portals
   'xdg-desktop-portal',
   'xdg-desktop-portal-gnome',

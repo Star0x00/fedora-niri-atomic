@@ -48,7 +48,6 @@ fonts = [
   'google-noto-serif-tibetan-fonts',
   'google-noto-emoji-fonts',
   'google-noto-color-emoji-fonts',
-  'iosevka-custom-fonts',
 ]
 
 # daemons / virtualization / audio / network
@@ -92,10 +91,8 @@ utils = [
   'mise',
   'pass',
   'mpv',
-  'mineral',
   'playerctl',
   'gtk-murrine-engine',
-  'flow',
   'fuse',
   'fuse-libs',
   'ffmpeg',
@@ -146,7 +143,6 @@ desktop = [
   'qt6ct',
   'kvantum',
   'awww',
-  'yesplaymusic',
 ]
 
 gaming = []

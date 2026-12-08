@@ -38,7 +38,7 @@ desktop = [
   'quadratech188/vicinae',
   'hazel-bunny/ricing',
   'matinlotfali/KDE-Rounded-Corners',
-  'imput/helium',
+  'piixini/skwd-wall-v2',
 ]
 
 utils = [

@@ -116,7 +116,6 @@ desktop = [
   'adw-gtk3-theme',
   'klassy',
   # file managers
-  'nautilus',
   'luciole',
   # desktop portals
   'xdg-desktop-portal',
@@ -124,10 +123,6 @@ desktop = [
   'xdg-desktop-portal-gtk',
   # terminal emulators
   'ghostty',
-  # screenshot
-  'grim',
-  'slurp',
-  'satty',
   # clipboard
   'cliphist',
   'noctalia-git',
@@ -143,6 +138,8 @@ desktop = [
   'qt6ct',
   'kvantum',
   'awww',
+  'skwd-wall-v2',
+  'skwd-lens',
 ]
 
 gaming = []

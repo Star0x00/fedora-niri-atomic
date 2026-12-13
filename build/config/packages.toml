@@ -136,7 +136,6 @@ desktop = [
   # flatpak
   'flatpak',
   'vicinae',
-  'gram',
   'qt6ct',
   'kvantum',
   'awww',

@@ -12,7 +12,7 @@
 #   /var/       — runtime state only; never ship files here; use tmpfiles.d
 # ================================================================
 
-FROM quay.io/fedora/fedora-kinoite:45
+FROM quay.io/fedora/fedora-bootc:45
 
 COPY build /tmp/build
 

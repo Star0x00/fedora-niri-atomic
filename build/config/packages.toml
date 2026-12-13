@@ -81,6 +81,7 @@ services = [
 utils = [
   # package & container management
   'distrobox',
+  'toolbox',
   'systemd-container',
   # graphics / system
   'vulkan-tools',
@@ -110,17 +111,18 @@ desktop = [
   'pam_oo7',
   # window managers
   'niri',
+  'hyprland',
   # theme
   'papirus-icon-theme',
   'bibata-cursor-theme',
   'adw-gtk3-theme',
-  'klassy',
   # file managers
   'luciole',
   # desktop portals
   'xdg-desktop-portal',
   'xdg-desktop-portal-gnome',
   'xdg-desktop-portal-gtk',
+  'xdg-desktop-portal-hyprland',
   # terminal emulators
   'ghostty',
   # clipboard

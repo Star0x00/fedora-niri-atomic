@@ -22,7 +22,7 @@ Instead it uses **Python + TOML** under `build/`.
 - `build/config/repos.toml` — repo definitions: rpmfusion, external repos, dnf setopt, COPR groups, priority overrides (arrays for lists, tables for name→value)
 - `build/config/packages.toml` — package groups (`[packages.groups]`, arrays of names), reinstall list, and remove list
 - `build/config/extras.toml` — extra RPM URLs and GitHub latest-release RPMs
-- `build/config/system.toml` — flatpak remotes and enabled systemd services
+- `build/config/system.toml` — flatpak remotes, enabled systemd services, authselect features
 - `build/scripts/build.py` — top-level orchestrator
 - `build/scripts/lib/common.py` — shared helpers
 - `build/scripts/lib/repos.py` — repo stage logic

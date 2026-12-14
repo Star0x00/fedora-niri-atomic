@@ -1,4 +1,4 @@
-# flatpak remotes and systemd service state.
+# flatpak remotes, systemd service state, and authselect features.
 
 # each entry: `flatpak remote-add --if-not-exists <name> <url>`
 [system.flatpak]
@@ -12,11 +12,16 @@ enable = [
   'bluetooth.service',
   'avahi-daemon.service',
   'fedora-repair-passwd.service',
-  'plasmalogin-shadow-fix.service',
 ]
 
 disable = [
+  # the image updates itself only through an explicit deploy
   'bootc-fetch-apply-updates.timer',
-  # stamp-based workaround; superseded by plasmalogin-shadow-fix.service
-  'fedora-kinoite-plasmalogin-workaround.service',
 ]
+
+# authselect features turned off by the system stage. The base enables
+# `with-fingerprint`, which puts `pam_fprintd.so` into system-auth; fprintd-pam
+# is not installed (and there is no fingerprint reader), so every PAM auth
+# logged `unable to dlopen .../pam_fprintd.so`.
+[system.authselect]
+disable_features = ['with-fingerprint']

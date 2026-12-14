@@ -26,7 +26,7 @@ build/
 │   ├── repos.toml                # repo config: rpmfusion / external / setopt / copr
 │   ├── packages.toml             # package groups and removal list
 │   ├── extras.toml               # extra RPMs: fixed URLs / GitHub latest
-│   └── system.toml               # flatpak remotes and systemd services
+│   └── system.toml               # flatpak remote、systemd services、authselect
 └── scripts/
     ├── build.py                  # top-level entrypoint: runs repos / packages / system stages
     └── lib/
@@ -119,6 +119,7 @@ System-level configuration:
 
 - `[system.flatpak]` — remote name → repo URL
 - `[system.services]` — `enable` / `disable` arrays of unit names
+- `[system.authselect]` — `disable_features` array of authselect features to turn off
 
 Typical edits:
 
@@ -200,6 +201,7 @@ System post-processing:
 
 - flatpak remotes
 - `fc-cache -fv`
+- `authselect disable-feature`
 - `systemd-sysusers`
 - `systemctl enable`
 - `bootc container lint`
@@ -240,6 +242,7 @@ build.py
       run_system_stage
         ├─ configure flatpak remotes
         ├─ refresh font cache
+        ├─ disable authselect features
         ├─ enable services
         └─ run bootc container lint
 ```
@@ -356,21 +359,6 @@ Prefer editing:
 
 - `scripts/lib/*.py`
 - `scripts/build.py`
-
-### Shadow entries for image-only accounts
-
-`rootfs/usr/libexec/plasmalogin-shadow-fix` + `rootfs/usr/lib/systemd/system/plasmalogin-shadow-fix.service`
-
-Accounts defined only in `/usr/lib/passwd` (nss-altfiles) have nowhere immutable to keep
-their `/etc/shadow` entry: nss-altfiles covers passwd/group only, and bootc's `/etc`
-merge copies the locally modified `/etc/shadow` wholesale over the new image's copy on
-every upgrade/rebase, dropping entries the new image introduced. `systemd-sysusers` does
-not recreate them (the account already resolves via NSS), so PAM fails with
-`PAM_AUTHINFO_UNAVAIL` — the plasmalogin greeter then cannot start (black screen).
-
-The unit re-adds the entries idempotently on every boot and supersedes Fedora's
-stamp-based `fedora-kinoite-plasmalogin-workaround.service` (masked in `system.toml`).
-Upstream: https://forge.fedoraproject.org/kde/tracker/issues/684
 
 ---
 

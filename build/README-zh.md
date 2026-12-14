@@ -26,7 +26,7 @@ build/
 │   ├── repos.toml                # 仓库配置：rpmfusion / external / setopt / copr
 │   ├── packages.toml             # 包分组与移除列表
 │   ├── extras.toml               # 额外 RPM：固定 URL / GitHub latest
-│   └── system.toml               # flatpak remote 与 systemd services
+│   └── system.toml               # flatpak remote、systemd services、authselect
 └── scripts/
     ├── build.py                  # 总入口：串联 repos / packages / system 三个阶段
     └── lib/
@@ -114,6 +114,7 @@ dest_dir = '/usr/share/fonts/custom'
 
 - `[system.flatpak]` — remote 名称 → repo URL
 - `[system.services]` — `enable` / `disable` 两个服务名数组
+- `[system.authselect]` — `disable_features`：要关闭的 authselect 特性数组
 
 适合修改的场景：
 
@@ -181,6 +182,7 @@ dest_dir = '/usr/share/fonts/custom'
 
 - flatpak remotes
 - `fc-cache -fv`
+- `authselect disable-feature`
 - `systemd-sysusers`
 - `systemctl enable`
 - `bootc container lint`
@@ -217,6 +219,7 @@ build.py
   └─ (--stage system) run_system_stage
       ├─ configure flatpak remotes
       ├─ refresh font cache
+      ├─ disable authselect features
       ├─ enable services
       └─ run bootc container lint
 ```

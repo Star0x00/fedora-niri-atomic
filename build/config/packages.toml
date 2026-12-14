@@ -6,29 +6,11 @@
 # re-installed from the highest-priority repo (see README).
 reinstall = []
 
-remove = [
-  'firefox',
-  'firefox-langpacks',
-  'plasma-login-manager',
-  'kcm-plasmalogin',
-  'kde-settings-plasmalogin',
-  'xwaylandvideobridge',
-  # base image ships nfs-utils and preset-enables
-  # nfs-client.target; drop the whole NFS/RPC family since nothing
-  # else depends on it (no NFS shares are mounted here).
-  'nfs-utils',
-  'nfs-client-utils',
-  'nfs-common-utils',
-  'nfsv3-client-utils',
-  'nfsv4-client-utils',
-  'rpcbind',
-  'gssproxy',
-  'quota',
-  'quota-nls',
-  # zram swap is not needed.
-  'zram-generator',
-  'zram-generator-defaults',
-]
+# The fedora-bootc base is minimal, so nothing has to be stripped from it: the
+# KDE login stack (plasma-login-manager, kcm-plasmalogin, ...), firefox, the
+# NFS/RPC family and zram-generator that the old Kinoite base shipped are all
+# absent. Keep the list (and the README section) for future base changes.
+remove = []
 
 # Groups are installed in key order, so put the most stable, foundational
 # packages first so they land in early (cached) layers, and the

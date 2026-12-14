@@ -1,4 +1,4 @@
-"""System stage: flatpak remotes, font cache, services, bootc lint."""
+"""System stage: flatpak remotes, font cache, authselect, services, bootc lint."""
 
 from __future__ import annotations
 
@@ -18,6 +18,17 @@ def configure_flatpak(dry_run: bool, remotes: Mapping[str, str]) -> None:
 def refresh_font_cache(dry_run: bool) -> None:
     print_step("refreshing font cache")
     run_cmd(dry_run, "fc-cache", ["-fv"])
+
+
+def disable_authselect_features(dry_run: bool, features: Sequence[str]) -> None:
+    if not features:
+        return
+
+    print_step("disabling authselect features")
+    print_bullets(features)
+
+    for feature in features:
+        run_cmd(dry_run, "authselect", ["disable-feature", feature])
 
 
 def enable_services(dry_run: bool, services: Sequence[str]) -> None:
@@ -47,6 +58,7 @@ def run_bootc_lint(dry_run: bool) -> None:
 def run_system_stage(dry_run: bool, system_cfg: Config) -> None:
     configure_flatpak(dry_run, system_cfg["flatpak"])
     refresh_font_cache(dry_run)
+    disable_authselect_features(dry_run, system_cfg["authselect"]["disable_features"])
     enable_services(dry_run, system_cfg["services"]["enable"])
     disable_services(dry_run, system_cfg["services"]["disable"])
     run_bootc_lint(dry_run)

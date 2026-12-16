@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=labwc
+Comment=A Wayland stacking compositor
+Exec=/usr/bin/labwc
+Type=Application
+DesktopNames=labwc;wlroots

@@ -94,6 +94,8 @@ desktop = [
   # window managers
   'niri',
   'hyprland',
+  'labwc',
+  'labwc-tweaks',
   # theme
   'papirus-icon-theme',
   'bibata-cursor-theme',
